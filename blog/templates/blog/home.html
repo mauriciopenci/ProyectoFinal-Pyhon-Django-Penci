@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">Bienvenidos a mi Portal</h1>
+    <p class="lead">Explora mis artículos sobre tecnología, desarrollo y más.</p>
+    <a href="{% url 'post_list' %}" class="btn btn-dark btn-lg">Ver Blogs</a>
+</div>
+{% endblock %}

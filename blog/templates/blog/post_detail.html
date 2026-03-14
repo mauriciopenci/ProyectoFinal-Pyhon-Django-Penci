@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="container mt-5">
+    <header class="mb-4">
+        <h1 class="fw-bolder mb-1">{{ post.titulo }}</h1>
+        <div class="text-muted fst-italic mb-2">
+            Publicado el {{ post.fecha|date:"d/m/Y" }} por {{ post.autor }}
+        </div>
+        <h4 class="text-secondary">{{ post.subtitulo }}</h4>
+    </header>
+
+    {% if post.imagen %}
+        <figure class="mb-4">
+            <img class="img-fluid rounded" src="{{ post.imagen.url }}" alt="{{ post.titulo }}" />
+        </figure>
+    {% endif %}
+
+    <section class="mb-5">
+        <div class="fs-5 mb-4">
+            {{ post.contenido|safe }}
+        </div>
+    </section>
+
+    <footer class="border-top pt-3">
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'post_list' %}" class="btn btn-secondary">Volver al inicio</a>
+
+            {% if request.user == post.autor %}
+                <div>
+                    <a href="{% url 'post_update' post.id %}" class="btn btn-warning">Editar Publicación</a>
+                    <a href="{% url 'post_delete' post.id %}" class="btn btn-danger">Eliminar Publicación</a>
+                </div>
+            {% endif %}
+        </div>
+    </footer>
+</article>
+{% endblock %}

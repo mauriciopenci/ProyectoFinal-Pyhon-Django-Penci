@@ -1,0 +1,21 @@
+# Entorno virtual
+venv/
+env/
+.env
+
+# Base de datos 
+db.sqlite3
+
+# Archivos multimedia cargados por usuarios
+media/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Carpetas de VS Code u otros editores
+.vscode/
+.idea/
+.DS_Store
+.env

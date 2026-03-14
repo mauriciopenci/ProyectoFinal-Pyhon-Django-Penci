@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+    <form method="post">
+        {% csrf_token %}
+        <p>¿Estás seguro de que querés borrar el post "{{ object.titulo }}"?</p>
+        <button type="submit" class="btn btn-danger">Confirmar Borrado</button>
+        <a href="{% url 'post_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2>{% if object %}Editar Posteo{% else %}Crear Nuevo Posteo{% endif %}</h2>
+        <hr>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                {{ form.as_p }}
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">Guardar Posteo</button>
+                <a href="{% url 'post_list' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

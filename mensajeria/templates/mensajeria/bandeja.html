@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h4>Enviar Mensaje</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <label>Para:</label>
+                <select name="receptor" class="form-control mb-2">
+                    {% for u in usuarios %}
+                        <option value="{{ u.id }}">{{ u.username }}</option>
+                    {% endfor %}
+                </select>
+                <label>Mensaje:</label>
+                <textarea name="contenido" class="form-control mb-2" rows="3" required></textarea>
+                <button type="submit" class="btn btn-primary w-100">Enviar 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow p-3">
+            <h4>Mis Mensajes Recibidos ({{ mensajes.count }})</h4>
+            
+            {% if mensajes %}
+                {% for m in mensajes %}
+                    <div class="alert alert-info shadow-sm d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>De: {{ m.emisor.username }}</strong> <br>
+                            {{ m.contenido }} <br>
+                            <small class="text-muted">{{ m.fecha_envio|date:"d/m/Y H:i" }}</small>
+                        </div>
+                        
+                        <a href="{% url 'eliminar_mensaje' m.id %}" 
+                           class="btn btn-sm btn-outline-danger border-0"
+                           onclick="return confirm('¿Estás seguro de que querés eliminar este mensaje?');">
+                            🗑️
+                        </a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-3">
+                    <p class="text-muted">No tenés mensajes en tu bandeja.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
